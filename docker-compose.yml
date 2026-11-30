@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    container_name: reservas-hotel-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      ENVIRONMENT: development
+      DATABASE_URL: sqlite:////data/reservas_hotel.db
+    volumes:
+      - reservas_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  reservas_data:
