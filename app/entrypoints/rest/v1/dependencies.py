@@ -93,15 +93,16 @@ def provide_current_user(
 
 
 DEPENDENCIES = {
-    "settings": Provide(provide_settings),
-    "password_hasher": Provide(provide_password_hasher),
-    "token_provider": Provide(provide_token_provider),
+    "settings": Provide(provide_settings, sync_to_thread=False),
+    "password_hasher": Provide(provide_password_hasher, sync_to_thread=False),
+    "token_provider": Provide(provide_token_provider, sync_to_thread=False),
+    # Los generadores no admiten sync_to_thread; se deja el valor por defecto.
     "db_session": Provide(provide_db_session),
-    "user_repository": Provide(provide_user_repository),
-    "reservation_repository": Provide(provide_reservation_repository),
-    "auth_service": Provide(provide_auth_service),
-    "user_service": Provide(provide_user_service),
-    "reservation_service": Provide(provide_reservation_service),
-    "current_user": Provide(provide_current_user),
+    "user_repository": Provide(provide_user_repository, sync_to_thread=False),
+    "reservation_repository": Provide(provide_reservation_repository, sync_to_thread=False),
+    "auth_service": Provide(provide_auth_service, sync_to_thread=False),
+    "user_service": Provide(provide_user_service, sync_to_thread=False),
+    "reservation_service": Provide(provide_reservation_service, sync_to_thread=False),
+    "current_user": Provide(provide_current_user, sync_to_thread=False),
 }
 

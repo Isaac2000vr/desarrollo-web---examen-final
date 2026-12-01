@@ -44,6 +44,7 @@ class AuthController(Controller):
         summary="Iniciar sesión",
         description="Valida las credenciales y devuelve un JWT para usar en las rutas protegidas.",
         status_code=200,
+        sync_to_thread=False,
     )
     def login(self, data: LoginRequestDto, auth_service: AuthService) -> TokenResponse:
         result = auth_service.login(to_login_command(data))
@@ -54,6 +55,7 @@ class AuthController(Controller):
         summary="Perfil autenticado",
         description="Devuelve el usuario dueño del JWT enviado en el header Authorization.",
         security=BEARER_SECURITY,
+        sync_to_thread=False,
     )
     def me(self, current_user: User) -> UserResponse:
         from app.application.mappers import user_to_dto
@@ -70,6 +72,7 @@ class UsersController(Controller):
         description="Solo administradores. La contraseña se guarda como hash y no se devuelve.",
         status_code=201,
         security=BEARER_SECURITY,
+        sync_to_thread=False,
     )
     def create_user(
         self,
@@ -85,6 +88,7 @@ class UsersController(Controller):
         summary="Listar usuarios",
         description="Solo administradores.",
         security=BEARER_SECURITY,
+        sync_to_thread=False,
     )
     def list_users(self, current_user: User, user_service: UserService) -> list[UserResponse]:
         result = user_service.list(ListUsersQuery(), current_user)
@@ -95,6 +99,7 @@ class UsersController(Controller):
         summary="Consultar usuario",
         description="Un administrador puede consultar cualquiera; un usuario común solo su propio perfil.",
         security=BEARER_SECURITY,
+        sync_to_thread=False,
     )
     def get_user(
         self,
@@ -110,6 +115,7 @@ class UsersController(Controller):
         summary="Actualizar usuario",
         description="Un administrador puede actualizar cualquiera; un usuario común solo su perfil y sin cambiar rol o estado.",
         security=BEARER_SECURITY,
+        sync_to_thread=False,
     )
     def update_user(
         self,
@@ -132,6 +138,7 @@ class UsersController(Controller):
         status_code=204,
         response_description="Usuario eliminado",
         security=BEARER_SECURITY,
+        sync_to_thread=False,
     )
     def delete_user(
         self,
@@ -151,6 +158,7 @@ class ReservationsController(Controller):
         description="Cualquier usuario autenticado. La reserva queda asociada al usuario del JWT.",
         status_code=201,
         security=BEARER_SECURITY,
+        sync_to_thread=False,
     )
     def create_reservation(
         self,
@@ -169,6 +177,7 @@ class ReservationsController(Controller):
         summary="Listar reservas",
         description="Un administrador ve todas; un usuario común solo las suyas.",
         security=BEARER_SECURITY,
+        sync_to_thread=False,
     )
     def list_reservations(
         self,
@@ -183,6 +192,7 @@ class ReservationsController(Controller):
         summary="Consultar reserva",
         description="El dueño de la reserva o un administrador.",
         security=BEARER_SECURITY,
+        sync_to_thread=False,
     )
     def get_reservation(
         self,
@@ -201,6 +211,7 @@ class ReservationsController(Controller):
         summary="Actualizar reserva",
         description="El dueño de la reserva o un administrador. Se envían todos los campos.",
         security=BEARER_SECURITY,
+        sync_to_thread=False,
     )
     def update_reservation(
         self,
@@ -223,6 +234,7 @@ class ReservationsController(Controller):
         status_code=204,
         response_description="Reserva eliminada",
         security=BEARER_SECURITY,
+        sync_to_thread=False,
     )
     def delete_reservation(
         self,

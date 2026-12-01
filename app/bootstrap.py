@@ -18,12 +18,12 @@ from app.entrypoints.rest.v1.router import v1_router
 logger = logging.getLogger(__name__)
 
 
-@get("/", include_in_schema=False)
+@get("/", include_in_schema=False, sync_to_thread=False)
 def root() -> dict[str, str]:
     return {"status": "ok", "docs": "/docs/swagger"}
 
 
-@get("/health", tags=["Salud"], summary="Estado del servicio")
+@get("/health", tags=["Salud"], summary="Estado del servicio", sync_to_thread=False)
 def health() -> dict[str, str]:
     return {"status": "ok"}
 
