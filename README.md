@@ -138,11 +138,19 @@ ADMIN_NAME=Administrador
 
 > El archivo `.env` está en `.gitignore`. No lo suba al repositorio ni publique las credenciales en el video o la documentación.
 
-Ejecute:
+Ejecute (desde la raíz del proyecto):
 
 ```powershell
 python -m uvicorn app.main:app --reload
 ```
+
+También puede usar:
+
+```powershell
+python -m app.main
+```
+
+> No ejecute `python app/main.py` directamente: Python no encuentra el paquete `app` porque toma `app/` como raíz. Use siempre `-m` desde la raíz del proyecto o el botón **F5** de VS Code.
 
 - API: `http://127.0.0.1:8000`
 - Swagger UI: `http://127.0.0.1:8000/docs/swagger`
