@@ -7,5 +7,14 @@ htmlcov/
 .env
 *.db
 *.sqlite3
+# Artefactos locales de Postman (no forman parte del proyecto)
+.postman/
+postman/collections/
+postman/globals/
+postman/environments/
+postman/flows/
+postman/mocks/
+postman/specs/
+postman/documents/
 .DS_Store
 Thumbs.db
