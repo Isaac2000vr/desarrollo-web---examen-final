@@ -7,7 +7,7 @@ Backend web para la gestión de **usuarios** y **reservas de hotel**, desarrolla
 - Python 3.12+
 - Litestar 2.x
 - SQLAlchemy 2.x
-- SQLite en desarrollo / PostgreSQL en producción
+- SQLite como respaldo local / PostgreSQL en producción y en Docker
 - JWT con PyJWT
 - Hash de contraseñas con Argon2 (`pwdlib`)
 - Pydantic v2 para validación y OpenAPI
@@ -158,6 +158,25 @@ python -m app.main
 
 Si `ADMIN_EMAIL` o `ADMIN_PASSWORD` están vacíos, el backend arranca pero **no crea administrador**. Para crearlo, configure ambas variables y reinicie.
 
+## Base de datos
+
+El motor se elige con `DATABASE_URL`; no hay que cambiar código:
+
+- **SQLite** (por defecto): `sqlite:///./reservas_hotel.db`. Útil para arrancar rápido sin servidor.
+- **PostgreSQL local** (recomendado para probar lo mismo que producción):
+
+  ```powershell
+  docker compose up -d db
+  ```
+
+  y en `.env`:
+
+  ```env
+  DATABASE_URL=postgresql+psycopg://reservas:reservas@localhost:5432/reservas_hotel
+  ```
+
+- **PostgreSQL en producción**: Render lo configura solo con `render.yaml` (ver más abajo).
+
 ## Pruebas
 
 ```powershell
@@ -193,7 +212,17 @@ La colección incluye login, CRUD de usuarios, un caso **403** con usuario comú
    - `https://SU-BACKEND.onrender.com/docs/swagger`
 6. El administrador se crea en el primer arranque si las variables están definidas. Si ya existía, no se modifica su contraseña.
 
-También puede desplegar con Docker:
+También puede ejecutar todo con Docker Compose, que levanta **PostgreSQL** y la API juntos:
+
+```powershell
+docker compose up --build
+```
+
+- API: `http://127.0.0.1:8000/docs/swagger`
+- PostgreSQL: `localhost:5432` (base `reservas_hotel`, usuario `reservas`).
+- Los datos quedan en el volumen `reservas_db`, así que sobreviven a reinicios.
+
+Para construir y ejecutar solo la imagen de la API contra otra base:
 
 ```powershell
 docker build -t reservas-hotel-api .

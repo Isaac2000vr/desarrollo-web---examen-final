@@ -1,4 +1,21 @@
 services:
+  db:
+    image: postgres:16-alpine
+    container_name: reservas-hotel-db
+    environment:
+      POSTGRES_DB: reservas_hotel
+      POSTGRES_USER: reservas
+      POSTGRES_PASSWORD: reservas
+    ports:
+      - "5432:5432"
+    volumes:
+      - reservas_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reservas -d reservas_hotel"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   api:
     build: .
     container_name: reservas-hotel-api
@@ -8,9 +25,10 @@ services:
       - .env
     environment:
       ENVIRONMENT: development
-      DATABASE_URL: sqlite:////data/reservas_hotel.db
-    volumes:
-      - reservas_data:/data
+      DATABASE_URL: postgresql+psycopg://reservas:reservas@db:5432/reservas_hotel
+    depends_on:
+      db:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
       interval: 30s
@@ -19,4 +37,4 @@ services:
       start_period: 10s
 
 volumes:
-  reservas_data:
+  reservas_db:
