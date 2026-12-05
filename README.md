@@ -188,7 +188,7 @@ Cubren login, JWT inválido/ausente, CRUD de usuarios, permisos por rol, CRUD de
 
 ## Postman
 
-Importe `postman/ReservasHotel.postman_collection.json`. En la colección configure:
+Importe `postman/ReservasHotel.postman_collection.json`. La colección ya apunta al backend desplegado. Configure:
 
 - `baseUrl`: URL del backend desplegado (sin `/` final).
 - `adminEmail` y `adminPassword`: credenciales del administrador de prueba.
@@ -196,6 +196,16 @@ Importe `postman/ReservasHotel.postman_collection.json`. En la colección config
 - `token`, `userToken`, `userId`, `reservationId`: se llenan automáticamente con los scripts de las peticiones.
 
 La colección incluye login, CRUD de usuarios, un caso **403** con usuario común y CRUD de reservas.
+
+## Backend desplegado
+
+- URL: `https://reservas-hotel-api.onrender.com`
+- Swagger UI: `https://reservas-hotel-api.onrender.com/docs/swagger`
+- OpenAPI JSON: `https://reservas-hotel-api.onrender.com/docs/openapi.json`
+- Salud: `https://reservas-hotel-api.onrender.com/health`
+- Base de datos: PostgreSQL administrado por Render.
+
+> La instancia gratuita de Render se suspende por inactividad; la primera petición puede tardar alrededor de 50 segundos.
 
 ## Despliegue en Render
 
@@ -208,8 +218,8 @@ La colección incluye login, CRUD de usuarios, un caso **403** con usuario comú
    - `JWT_SECRET` (Render puede generarlo)
 4. Render crea la base PostgreSQL y pasa `DATABASE_URL` automáticamente.
 5. Cuando termine el despliegue, verifique:
-   - `https://SU-BACKEND.onrender.com/health`
-   - `https://SU-BACKEND.onrender.com/docs/swagger`
+   - `https://reservas-hotel-api.onrender.com/health`
+   - `https://reservas-hotel-api.onrender.com/docs/swagger`
 6. El administrador se crea en el primer arranque si las variables están definidas. Si ya existía, no se modifica su contraseña.
 
 También puede ejecutar todo con Docker Compose, que levanta **PostgreSQL** y la API juntos:

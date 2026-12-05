@@ -8,7 +8,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "https://TU-BACKEND.onrender.com",
+      "value": "https://reservas-hotel-api.onrender.com",
       "type": "string"
     },
     {
